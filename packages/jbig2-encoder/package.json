@@ -1,0 +1,44 @@
+{
+  "name": "jbig2-encoder",
+  "version": "0.1.0",
+  "description": "Encode black-and-white pages as lossless JBIG2, CCITT Group 4 or TIFF, in the browser and in Node. No dependencies.",
+  "keywords": [
+    "jbig2",
+    "ccitt",
+    "group4",
+    "fax",
+    "bilevel",
+    "tiff",
+    "pdf",
+    "scan",
+    "encoder",
+    "browser"
+  ],
+  "license": "MIT",
+  "author": "Finsour Technolab Private Limited",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "src",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

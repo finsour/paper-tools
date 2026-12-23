@@ -1,0 +1,42 @@
+{
+  "name": "paper-tools",
+  "private": true,
+  "type": "module",
+  "description": "Small MIT libraries for documents in the browser.",
+  "workspaces": [
+    "packages/*",
+    "demo"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run build -w jbig2-encoder && npm run build -w scanclean && npm run build -w pdfslim",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "typecheck": "tsc -b packages/jbig2-encoder packages/scanclean packages/pdfslim && tsc -p tsconfig.tests.json",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "size": "node scripts/size.mjs",
+    "check:packages": "node scripts/check-packages.mjs",
+    "demo": "npm run dev -w demo"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@eslint/js": "^9.39.5",
+    "@napi-rs/canvas": "^1.2.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.1",
+    "pdfjs-dist": "^6.5.438",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

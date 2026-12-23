@@ -1,0 +1,52 @@
+{
+  "name": "scanclean",
+  "version": "0.1.0",
+  "description": "Turn a phone photo of a page into a clean scan: shadow removal, straightening, colour, grey and black-and-white looks, ink cut-out. No dependencies.",
+  "keywords": [
+    "scan",
+    "document",
+    "shadow-removal",
+    "deskew",
+    "binarization",
+    "sauvola",
+    "scanner",
+    "ocr",
+    "signature",
+    "browser"
+  ],
+  "license": "MIT",
+  "author": "Finsour Technolab Private Limited",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    },
+    "./worker": {
+      "types": "./dist/worker.d.ts",
+      "default": "./dist/worker.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/.tsbuildinfo",
+    "src",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
