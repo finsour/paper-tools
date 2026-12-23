@@ -16,6 +16,13 @@
   ],
   "license": "MIT",
   "author": "Finsour Technolab Private Limited",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/finsour/paper-tools.git",
+    "directory": "packages/jbig2-encoder"
+  },
+  "homepage": "https://github.com/finsour/paper-tools/tree/main/packages/jbig2-encoder#readme",
+  "bugs": "https://github.com/finsour/paper-tools/issues",
   "type": "module",
   "sideEffects": false,
   "exports": {
