@@ -107,7 +107,8 @@ test('a JPEG with EXIF orientation 6 comes out the right way up', async ({ page 
       0x00, 0x01, 0x01, 0x12, 0x00, 0x03, 0x00, 0x00, 0x00, 0x01, 0x00, 0x06, 0x00, 0x00,
       0x00, 0x00, 0x00, 0x00,
     ];
-    const turned = new Blob([jpeg.slice(0, 2), new Uint8Array(exif), jpeg.slice(2)], { type: 'image/jpeg' });
+    // One part, as in a file: Firefox does not recognise a picture whose first blob part has only two bytes.
+    const turned = new Blob([new Uint8Array([...jpeg.slice(0, 2), ...exif, ...jpeg.slice(2)])], { type: 'image/jpeg' });
     const cleaner = window.harness.createCleaner();
     const { image } = await cleaner.clean(turned, { light: false, straighten: false });
     cleaner.close();
