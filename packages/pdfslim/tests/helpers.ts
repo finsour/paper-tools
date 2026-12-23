@@ -137,7 +137,8 @@ export const drawing = (image: number, width: number, height: number, font?: num
   content: `q ${width} 0 0 ${height} 20 20 cm /Im0 Do Q${font ? ' BT /F1 14 Tf 30 760 Td (Hello compressed world) Tj ET' : ''}`,
 });
 
-const wasmUrl = fileURLToPath(new URL('../../../node_modules/pdfjs-dist/wasm/', import.meta.url));
+// pdf.js wants forward slashes, also on Windows.
+const wasmUrl = fileURLToPath(new URL('../../../node_modules/pdfjs-dist/wasm/', import.meta.url)).replaceAll('\\', '/');
 
 const open = (data: Uint8Array, password?: string) =>
   getDocument({ data: data.slice(), password, wasmUrl, verbosity: VerbosityLevel.ERRORS, useSystemFonts: false })

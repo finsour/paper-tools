@@ -87,7 +87,8 @@ export function onePagePdf(image: PdfImage): Uint8Array {
   return new Uint8Array(Buffer.concat(chunks));
 }
 
-const wasmUrl = fileURLToPath(new URL('../../../node_modules/pdfjs-dist/wasm/', import.meta.url));
+// pdf.js wants forward slashes, also on Windows.
+const wasmUrl = fileURLToPath(new URL('../../../node_modules/pdfjs-dist/wasm/', import.meta.url)).replaceAll('\\', '/');
 
 /** Decodes the image with pdf.js and returns it as packed bits, 1 = black. */
 export async function decodeWithPdfjs(image: PdfImage): Promise<Uint8Array> {
