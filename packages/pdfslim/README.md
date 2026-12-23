@@ -5,15 +5,15 @@ pdfslim makes PDF files smaller in the browser, in a worker or in Node. It resam
 ## Install
 
 ```sh
-npm install pdfslim
+npm install @finsour/pdfslim
 ```
 
 ## From a file input to a download
 
-`pdfslim/client` runs the work in a worker, so the page stays responsive.
+`@finsour/pdfslim/client` runs the work in a worker, so the page stays responsive.
 
 ```ts
-import { createCompressor } from 'pdfslim/client';
+import { createCompressor } from '@finsour/pdfslim/client';
 
 const compressor = createCompressor();
 const input = document.querySelector<HTMLInputElement>('input[type=file]')!;
@@ -54,7 +54,7 @@ if (!result.reachedTarget) {
 
 ```ts
 import { readFile, writeFile } from 'node:fs/promises';
-import { compressPdf } from 'pdfslim';
+import { compressPdf } from '@finsour/pdfslim';
 
 const result = await compressPdf(await readFile('in.pdf'), { level: 'strong' });
 await writeFile('out.pdf', result.data);
@@ -93,7 +93,7 @@ await promise; // rejects with signal.reason
 | --- | --- |
 | `compressPdf(input, options?)` | `input` is a `Uint8Array`, `ArrayBuffer` or `Blob`. It is not changed. |
 | `inspectPdf(input, options?)` | `{ pages, images, encrypted, signed }` |
-| `createCompressor({ worker? })` from `pdfslim/client` | `compress`, `inspect`, `close` |
+| `createCompressor({ worker? })` from `@finsour/pdfslim/client` | `compress`, `inspect`, `close` |
 | `level` | `'lossless'`, `'balanced'` or `'strong'` |
 | `targetBytes` | Largest size wanted |
 | `images` | `{ maxPpi?, targetPpi?, quality? }`, overrides of the level |

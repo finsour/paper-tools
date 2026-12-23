@@ -7,7 +7,7 @@ device: nothing is uploaded.
 | --- | --- | --- |
 | [`scanclean`](packages/scanclean) | Turns a photo of a page into a clean scan and cuts out signatures | RGBA pixels in, RGBA pixels or a 1-bit bitmap out |
 | [`jbig2-encoder`](packages/jbig2-encoder) | Writes black and white pages as lossless JBIG2, CCITT Group 4 or TIFF | a 1-bit bitmap in, bytes out |
-| [`pdfslim`](packages/pdfslim) | Makes PDF files smaller and keeps their text | a PDF in, a smaller PDF and a report out |
+| [`@finsour/pdfslim`](packages/pdfslim) | Makes PDF files smaller and keeps their text | a PDF in, a smaller PDF and a report out |
 
 ## How they fit together
 

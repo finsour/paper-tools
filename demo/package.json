@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "jbig2-encoder": "0.1.0",
-    "pdfslim": "0.1.0",
+    "@finsour/pdfslim": "0.1.0",
     "scanclean": "0.1.0",
     "vite": "8.4.5"
   }

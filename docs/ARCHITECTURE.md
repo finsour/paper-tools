@@ -11,7 +11,7 @@ PDF ─────────────────────────�
 | --- | --- | --- | --- |
 | `jbig2-encoder` | a 1-bit bitmap | JBIG2, CCITT Group 4, TIFF | nothing |
 | `scanclean` | RGBA pixels | RGBA pixels, or a 1-bit bitmap | nothing |
-| `pdfslim` | a PDF | a smaller PDF and a report | `fflate`, `jbig2-encoder` |
+| `@finsour/pdfslim` | a PDF | a smaller PDF and a report | `fflate`, `jbig2-encoder` |
 
 ## Rules for all packages
 
@@ -84,7 +84,7 @@ function createCleaner(options?: { worker?: Worker | (() => Worker) }): {
 
 `Bitmap` has the same shape as in `jbig2-encoder`, so a result can be passed on, but the packages do not import each other. Finding the page corners in a photo is not part of this package: the README shows how to do it with `scanic` (MIT).
 
-## `pdfslim`
+## `@finsour/pdfslim`
 
 ```ts
 type PdfInput = Uint8Array | ArrayBuffer | Blob;
@@ -110,7 +110,7 @@ function compressPdf(input: PdfInput, options?: CompressOptions): Promise<Compre
 function inspectPdf(input: PdfInput, options?: { password?: string }): Promise<PdfFacts>; // pages, images, encrypted, signed
 class PdfSlimError extends Error { code: 'not-a-pdf' | 'damaged' | 'password-required' | 'wrong-password' | 'unsupported' | 'signed' | 'limit' }
 
-// pdfslim/client: the same two functions, run in a worker
+// @finsour/pdfslim/client: the same two functions, run in a worker
 function createCompressor(options?: { worker?: Worker | (() => Worker) }): {
   compress(input: PdfInput, options?: CompressOptions): Promise<CompressResult>;
   inspect(input: PdfInput, options?: { password?: string }): Promise<PdfFacts>;
@@ -139,4 +139,4 @@ A picture is decoded once, also when several strengths are tried for a target si
 | --- | --- |
 | `jbig2-encoder` | 5 KB |
 | `scanclean` | 8 KB |
-| `pdfslim` | 70 KB |
+| `@finsour/pdfslim` | 70 KB |

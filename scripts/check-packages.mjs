@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const bin = (name) => join(root, 'node_modules', '.bin', name);
+/** Folders in packages/. */
 const PACKAGES = ['jbig2-encoder', 'scanclean', 'pdfslim'];
 const EXPECTED = /^(dist\/|src\/|(README|CHANGELOG)\.md$|LICENSE$|package\.json$)/;
 

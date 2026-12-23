@@ -1,7 +1,7 @@
 // Puts the three packages on window, built by a bundler as a user of the packages would.
 import * as jbig2 from 'jbig2-encoder';
-import * as pdfslim from 'pdfslim';
-import { createCompressor } from 'pdfslim/client';
+import * as pdfslim from '@finsour/pdfslim';
+import { createCompressor } from '@finsour/pdfslim/client';
 import * as scanclean from 'scanclean';
 import { createCleaner } from 'scanclean/client';
 import { bilevelPdf, colorPdf, page } from '../inputs';

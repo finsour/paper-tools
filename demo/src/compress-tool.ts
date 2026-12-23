@@ -1,5 +1,5 @@
-import type { CompressResult, Level, SkipReason } from 'pdfslim';
-import { createCompressor } from 'pdfslim/client';
+import type { CompressResult, Level, SkipReason } from '@finsour/pdfslim';
+import { createCompressor } from '@finsour/pdfslim/client';
 import { samplePdf } from './samples';
 import { baseName, checked, download, element, errorText, formatSize, onFile } from './ui';
 

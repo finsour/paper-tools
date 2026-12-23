@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 
-/** In kilobytes of 1000 bytes, the stricter reading of "KB". */
+/** Per folder in packages/, in kilobytes of 1000 bytes, the stricter reading of "KB". */
 const BUDGETS = { 'jbig2-encoder': 5, scanclean: 8, pdfslim: 70 };
 
 const root = fileURLToPath(new URL('..', import.meta.url));

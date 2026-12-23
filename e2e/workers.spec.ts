@@ -1,4 +1,4 @@
-import { compressPdf } from 'pdfslim';
+import { compressPdf } from '@finsour/pdfslim';
 import { cleanScan } from 'scanclean';
 import { expect, HARNESS, test } from './fixtures';
 import { colorPdf, page as photo } from './inputs';

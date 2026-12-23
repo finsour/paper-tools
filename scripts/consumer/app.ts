@@ -1,5 +1,5 @@
 // The browser side: the two clients, which start the packaged workers.
-import { createCompressor, type Compressor } from 'pdfslim/client';
+import { createCompressor, type Compressor } from '@finsour/pdfslim/client';
 import { createCleaner, type Cleaner } from 'scanclean/client';
 
 const compressor: Compressor = createCompressor();

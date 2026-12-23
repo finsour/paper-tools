@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
-import { inspectPdf } from 'pdfslim';
+import { inspectPdf } from '@finsour/pdfslim';
 import { DEMO, expect, test } from './fixtures';
 
 /** Clicks a button and returns the bytes of the file it downloads. */

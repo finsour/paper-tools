@@ -4,7 +4,7 @@ import type { Request, Response } from './protocol.js';
 import type { CompressOptions, CompressResult, InspectOptions, PdfFacts, PdfInput } from './types.js';
 
 export interface CompressorOptions {
-  /** A worker running 'pdfslim/worker', or a function that makes one. Default: the packaged worker. */
+  /** A worker running '@finsour/pdfslim/worker', or a function that makes one. Default: the packaged worker. */
   worker?: Worker | (() => Worker);
 }
 

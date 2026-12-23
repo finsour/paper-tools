@@ -1,5 +1,5 @@
 import * as jbig2 from 'jbig2-encoder';
-import * as pdfslim from 'pdfslim';
+import * as pdfslim from '@finsour/pdfslim';
 import * as scanclean from 'scanclean';
 import { expect, HARNESS, test } from './fixtures';
 import { outputHashes } from './outputs';

@@ -1,5 +1,5 @@
 {
-  "name": "pdfslim",
+  "name": "@finsour/pdfslim",
   "version": "0.1.0",
   "description": "Compress PDFs in the browser without losing their text: smaller pictures, no duplicates, a target size, in a worker.",
   "keywords": [
@@ -54,6 +54,9 @@
   "scripts": {
     "build": "tsc -b",
     "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "engines": {
     "node": ">=20"

@@ -1,6 +1,6 @@
 // Run both in the test process and in the browser; the two results must be the same.
 import type * as Jbig2 from 'jbig2-encoder';
-import type * as PdfSlim from 'pdfslim';
+import type * as PdfSlim from '@finsour/pdfslim';
 import type * as ScanClean from 'scanclean';
 import { bilevelPdf, colorPdf, page } from './inputs';
 

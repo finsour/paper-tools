@@ -11,7 +11,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "npm run build -w jbig2-encoder && npm run build -w scanclean && npm run build -w pdfslim",
+    "build": "npm run build -w jbig2-encoder && npm run build -w scanclean && npm run build -w @finsour/pdfslim",
     "test": "vitest run",
     "test:browser": "playwright test",
     "typecheck": "tsc -b packages/jbig2-encoder packages/scanclean packages/pdfslim && tsc -p tsconfig.tests.json",

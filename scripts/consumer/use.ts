@@ -1,6 +1,6 @@
 // Every public function, used as an application would. Type-checked and run by check-packages.mjs.
 import { BitmapError, encodeForPdf, encodeG4, encodeJbig2, encodeTiff, toBitmap, type PdfImage } from 'jbig2-encoder';
-import { compressPdf, inspectPdf, PdfSlimError, type CompressResult } from 'pdfslim';
+import { compressPdf, inspectPdf, PdfSlimError, type CompressResult } from '@finsour/pdfslim';
 import {
   bitmapToRaster,
   cleanScan,
