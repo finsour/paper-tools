@@ -291,6 +291,14 @@ describe('structure', () => {
     expect(result.size).toBeLessThan(input.length / 2);
   });
 
+  it('gives the same bytes every time for a file without an identifier', async () => {
+    const input = photoPdf();
+    expect(asText(input)).not.toContain('/ID');
+    const first = await compressPdf(input);
+    expect(asText(first.data)).toContain('/ID');
+    expect((await compressPdf(input)).data).toEqual(first.data);
+  });
+
   it('keeps a PDF/A-1 claim valid: no object streams, readable metadata', async () => {
     const b = new Builder();
     const xmp = '<x:xmpmeta><rdf:Description pdfaid:part="1" pdfaid:conformance="B"/></x:xmpmeta>';

@@ -20,7 +20,7 @@
     "format:check": "prettier --check .",
     "size": "node scripts/size.mjs",
     "check:packages": "node scripts/check-packages.mjs",
-    "demo": "npm run dev -w demo"
+    "demo": "npm run build && npm run dev -w demo"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.6",

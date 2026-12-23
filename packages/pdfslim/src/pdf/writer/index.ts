@@ -155,7 +155,7 @@ export async function writeDocument(doc: PdfDocument, changes: ChangeSet, option
     await emitIndirect(out, num, 0, PdfStream.of(dict, small), env);
   }
 
-  const newTrailer = (size: number) => trailerDict(trailer, size, renumber, doc.handler !== undefined);
+  const newTrailer = (size: number) => trailerDict(trailer, size, renumber, doc.handler !== undefined, out);
   if (objectStreams) {
     const at = out.position;
     entries.push({ num: xrefNum, type: 1, a: at, b: 0 });
@@ -208,6 +208,7 @@ function trailerDict(
   size: number,
   renumber: (o: PdfObject) => PdfObject,
   encrypted: boolean,
+  out: Output,
 ): PdfDict {
   const d = new PdfDict();
   d.set('Size', size);
@@ -217,7 +218,8 @@ function trailerDict(
   const old = Array.isArray(t.ID) && t.ID[0] instanceof PdfString ? t.ID[0] : undefined;
   // Without an identifier an encrypted file was keyed with an empty one: adding one would change the key.
   if (old || !encrypted) {
-    const second = new PdfString(globalThis.crypto.getRandomValues(new Uint8Array(16)), true);
+    // Taken from the content (ISO 32000-2 §14.4), not random: the same input gives the same bytes.
+    const second = new PdfString(out.digest(), true);
     d.set('ID', [old ?? second, second]);
   }
   return d;

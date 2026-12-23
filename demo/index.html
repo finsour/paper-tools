@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paper tools demo</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Paper tools</h1>
+      <p>Your files stay on this device. Nothing is uploaded.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button type="button" role="tab" id="tab-compress" aria-controls="compress" aria-selected="true">
+        Compress a PDF
+      </button>
+      <button type="button" role="tab" id="tab-scan" aria-controls="scan" aria-selected="false" tabindex="-1">
+        Clean a scan
+      </button>
+      <button type="button" role="tab" id="tab-sign" aria-controls="sign" aria-selected="false" tabindex="-1">
+        Cut out a signature
+      </button>
+    </div>
+
+    <main>
+      <section id="compress" role="tabpanel" aria-labelledby="tab-compress">
+        <div class="drop">
+          <label for="pdf-file">Choose a PDF, or drop it here</label>
+          <input type="file" id="pdf-file" accept="application/pdf,.pdf" />
+          <button type="button" id="pdf-example">Try an example</button>
+        </div>
+        <p id="pdf-name" class="note">No file chosen yet.</p>
+
+        <fieldset>
+          <legend>Level</legend>
+          <label><input type="radio" name="level" value="lossless" /> Lossless</label>
+          <label><input type="radio" name="level" value="balanced" checked /> Balanced</label>
+          <label><input type="radio" name="level" value="strong" /> Strong</label>
+        </fieldset>
+        <label class="field" for="target">
+          Target size in KB (optional)
+          <input type="number" id="target" min="1" step="1" inputmode="numeric" />
+        </label>
+
+        <div class="actions">
+          <button type="button" id="pdf-run" class="primary" disabled>Compress</button>
+          <button type="button" id="pdf-cancel" hidden>Cancel</button>
+        </div>
+        <progress id="pdf-progress" max="1" value="0" aria-label="Progress" hidden></progress>
+        <p id="pdf-status" class="status" role="status"></p>
+        <dl id="pdf-result" class="facts" hidden>
+          <div>
+            <dt>Before</dt>
+            <dd id="pdf-before"></dd>
+          </div>
+          <div>
+            <dt>After</dt>
+            <dd id="pdf-after"></dd>
+          </div>
+          <div>
+            <dt>Saved</dt>
+            <dd id="pdf-saved"></dd>
+          </div>
+          <div>
+            <dt>Pictures changed</dt>
+            <dd id="pdf-changed"></dd>
+          </div>
+          <div>
+            <dt>Skipped</dt>
+            <dd id="pdf-skipped"></dd>
+          </div>
+        </dl>
+        <button type="button" id="pdf-download" class="primary" hidden>Download PDF</button>
+      </section>
+
+      <section id="scan" role="tabpanel" aria-labelledby="tab-scan" hidden>
+        <div class="drop">
+          <label for="scan-file">Choose a photo of a page, or drop it here</label>
+          <input type="file" id="scan-file" accept="image/*" />
+          <button type="button" id="scan-example">Try an example</button>
+        </div>
+
+        <fieldset>
+          <legend>Look</legend>
+          <label><input type="radio" name="look" value="color" checked /> Colour</label>
+          <label><input type="radio" name="look" value="gray" /> Grey</label>
+          <label><input type="radio" name="look" value="bw" /> Black and white</label>
+        </fieldset>
+        <fieldset>
+          <legend>Fixes</legend>
+          <label><input type="checkbox" id="light" checked /> Remove shadows</label>
+          <label><input type="checkbox" id="straighten" checked /> Straighten</label>
+        </fieldset>
+
+        <p id="scan-status" class="status" role="status"></p>
+        <div id="scan-result" hidden>
+          <div class="pictures">
+            <figure>
+              <canvas id="before" role="img" aria-label="Your photo"></canvas>
+              <figcaption>Before</figcaption>
+            </figure>
+            <figure>
+              <canvas id="after" role="img" aria-label="The cleaned page"></canvas>
+              <figcaption>After</figcaption>
+            </figure>
+          </div>
+          <div class="actions">
+            <button type="button" id="scan-png" class="primary">Download PNG</button>
+            <button type="button" id="scan-pdf" hidden>Save as tiny PDF</button>
+          </div>
+          <table id="sizes" hidden>
+            <caption>
+              The same black and white page in three formats
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Format</th>
+                <th scope="col">Size</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">PNG (made by this browser)</th>
+                <td id="size-png"></td>
+              </tr>
+              <tr>
+                <th scope="row">CCITT Group 4</th>
+                <td id="size-g4"></td>
+              </tr>
+              <tr>
+                <th scope="row">JBIG2, lossless</th>
+                <td id="size-jbig2"></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="note" id="bw-hint">Choose black and white to compare file sizes and save a tiny PDF.</p>
+        </div>
+      </section>
+
+      <section id="sign" role="tabpanel" aria-labelledby="tab-sign" hidden>
+        <div class="drop">
+          <label for="sign-file">Choose a photo of a signature, or drop it here</label>
+          <input type="file" id="sign-file" accept="image/*" />
+          <button type="button" id="sign-example">Try an example</button>
+        </div>
+        <p class="note">Sign in dark ink on white paper and crop the photo to the paper.</p>
+        <p id="sign-status" class="status" role="status"></p>
+        <div id="sign-result" hidden>
+          <figure>
+            <canvas id="cutout" class="checker" role="img" aria-label="The signature without its background"></canvas>
+            <figcaption>The checks show the clear parts.</figcaption>
+          </figure>
+          <button type="button" id="sign-png" class="primary">Download PNG</button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

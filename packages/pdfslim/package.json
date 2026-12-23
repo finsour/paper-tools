@@ -16,7 +16,10 @@
   "license": "MIT",
   "author": "Finsour Technolab Private Limited",
   "type": "module",
-  "sideEffects": ["./dist/worker.js", "./src/worker.ts"],
+  "sideEffects": [
+    "./dist/worker.js",
+    "./src/worker.ts"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

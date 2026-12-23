@@ -1,3 +1,4 @@
+import { md5 } from '../crypt/md5.js';
 import { ByteWriter } from '../serialize.js';
 
 /** Stream data at least this long is kept as its own part instead of being copied into the buffer. */
@@ -30,6 +31,10 @@ export class Output {
     this.flushed += this.current.length;
     this.parts.push(this.current.toBytes());
     this.current = new ByteWriter(8192);
+  }
+  /** MD5 of everything written so far. */
+  digest(): Uint8Array {
+    return md5(...this.parts, this.current.toBytes());
   }
   join(): Uint8Array {
     this.flush();
