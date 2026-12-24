@@ -2,6 +2,8 @@
 
 A small TypeScript encoder for black-and-white pages. It writes lossless JBIG2 (ITU-T T.88), CCITT Group 4 (ITU-T T.6) and multi-page TIFF (TIFF 6.0, Group 4). It is meant for scanned documents that go into a PDF or an archive: the output is small and every pixel is kept. It has no dependencies, needs no WebAssembly, and gives the same bytes in a browser, a worker and Node.
 
+jbig2-encoder is made by the team behind [FreePDFWorks](https://freepdfworks.com), where it is in use.
+
 ## Install
 
 ```sh

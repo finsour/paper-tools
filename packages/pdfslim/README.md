@@ -2,6 +2,8 @@
 
 pdfslim makes PDF files smaller in the browser, in a worker or in Node. It resamples and recompresses pictures, turns black and white pictures into JBIG2 or CCITT Group 4, merges identical objects and writes the file compactly. It does not rasterise pages: text, fonts and links stay as they are. The file never has to leave the user's computer.
 
+pdfslim is made by the team behind [FreePDFWorks](https://freepdfworks.com), where it is in use.
+
 ## Install
 
 ```sh

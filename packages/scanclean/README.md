@@ -7,6 +7,8 @@ DOM and no canvas. Nothing leaves the device.
 
 The photo should already be cropped to the page. To find the page in a photo, see [Find the corners first](#find-the-corners-first).
 
+scanclean is made by the team behind [FreePDFWorks](https://freepdfworks.com), where it is in use.
+
 ## Install
 
 ```sh
